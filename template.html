@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sidegroove — Recommendation studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191b18;color:#f0e7d2;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:0 32px}header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #777568}
+.brand{font:italic 34px Georgia,serif;letter-spacing:-2px}.mono{font:600 11px/1.4 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase;color:#c2bba7}
+.hero{display:grid;grid-template-columns:1fr 170px;align-items:center;gap:20px;padding:35px 0;border-bottom:1px solid #777568}
+h1{font:normal clamp(44px,6vw,76px)/1 Georgia,serif;letter-spacing:-.06em;margin:8px 0 14px}
+p{margin:0;color:#c2bba7}.accent{color:#f3a86a}
+.disc{width:150px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#242722 0px,#242722 3px,#515348 4px,#242722 5px);display:grid;place-items:center;border:1px solid #777568}
+.disc:after{content:"";width:35%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#191b18 0 9%,#e6a167 10% 100%)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:30px;padding:26px 0}
+.panel{border-top:2px solid #d7cfb8;padding-top:14px;min-width:0}
+h2{font:normal 28px Georgia,serif;letter-spacing:-1px;margin:5px 0 14px}
+select,button,input{font:inherit}select{width:100%;padding:10px;background:#292c26;color:#f0e7d2;border:1px solid #777568}
+label{display:block;margin:16px 0 5px;color:#c2bba7;font-size:14px}
+button{cursor:pointer}select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #f3a86a;outline-offset:3px}
+.track{display:grid;grid-template-columns:36px 1fr 80px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #484b40}
+.num{font:italic 22px Georgia,serif;color:#f3a86a}.name{font-weight:650}.sub{font-size:13px;color:#c2bba7}
+.score{text-align:right;font:13px Consolas,monospace}.bar{height:4px;background:#484b40;margin-top:5px}.fill{height:100%;background:#e6a167}
+footer{border-top:1px solid #777568;padding:16px 0 24px;color:#c2bba7;font-size:13px}
+@media(max-width:700px){main{padding:0 16px}.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr 75px}.disc{width:75px}}
+</style></head><body><main>
+<header><span class="brand">Sidegroove</span><span class="mono">Recommendation studio / 04</span></header>
+<section class="hero"><div><div class="mono accent">Hybrid recommender</div><h1>Find a nearby sound.</h1><p>Explore a synthetic catalog through audio descriptors and listener patterns.</p></div><div class="disc" aria-hidden="true"></div></section>
+<div class="layout"><section class="panel"><div class="mono accent">01 / Seed</div><h2>Listening preferences</h2>
+<label for="seed">Start with a track</label><select id="seed"></select>
+<label for="weight">Content weight <span id="weightValue">65%</span></label><input id="weight" type="range" min="0" max="100" value="65" style="width:100%;accent-color:#e6a167">
+<p style="font-size:14px;margin-top:14px">Move the slider to blend track similarity with simulated co-listening patterns.</p>
+</section><section class="panel"><div class="mono accent">02 / Ranked results</div><h2>Suggested tracks</h2><div id="results" aria-live="polite"></div></section></div>
+<footer>All track titles and listening histories are fictional. This demo contains metadata only and does not play audio.</footer>
+</main><script>
+const catalog=CATALOG_PLACEHOLDER, model=MODEL_PLACEHOLDER;
+const seed=document.getElementById("seed"), weight=document.getElementById("weight"), results=document.getElementById("results");
+for(const t of catalog){const opt=document.createElement("option");opt.value=t.id;opt.textContent=t.title;seed.append(opt)}
+function node(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+function render(){
+ const j=model.ids.indexOf(seed.value), w=Number(weight.value)/100;
+ document.getElementById("weightValue").textContent=weight.value+"%";
+ const ranked=catalog.map((t,i)=>({t,i,score:w*model.content[i][j]+(1-w)*model.collaborative[i][j]}))
+ .filter(r=>r.i!==j).sort((a,b)=>b.score-a.score||a.t.id.localeCompare(b.t.id)).slice(0,5);
+ results.replaceChildren();
+ ranked.forEach((r,k)=>{
+  const row=node("div","","track"), details=node("div",""),score=node("div","","score");
+  details.append(node("div",r.t.title,"name"),node("div",r.t.genre+" · "+r.t.mood+" · "+r.t.tempo+" BPM","sub"));
+  score.append(node("div",r.score.toFixed(2)));const bar=node("div","","bar"),fill=node("div","","fill");
+  fill.style.width=Math.min(100,r.score*100)+"%";bar.append(fill);score.append(bar);
+  row.append(node("span",String(k+1).padStart(2,"0"),"num"),details,score);results.append(row);
+ });
+}
+seed.onchange=weight.oninput=render;render();
+</script></body></html>
