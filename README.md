@@ -1,6 +1,6 @@
 # Sidegroove — Music recommendation studio
 
-A hybrid recommender combining track metadata similarity with item co-listening similarity. The standalone browser demo lets you choose a seed track and adjust the blend.
+A hybrid recommender combining track metadata similarity with item co-listening similarity. The standalone studio supports up to five seed tracks, adjustable blending, diversity-aware ranking and per-result explanations.
 
 ## Run
 
@@ -14,7 +14,9 @@ python build.py
 python -m unittest -v
 ```
 
-The model computes cosine similarity on genre, mood, instrument, tempo and energy features, plus binary co-listening vectors. Recommendations blend the two similarities and exclude the seed. The generated evaluation holds out the last item from each synthetic user's history and reports recall at five.
+The model computes cosine similarity on genre, mood, instrument, tempo and energy features, plus binary co-listening vectors. Recommendations average similarities across seeds and exclude selected tracks. A maximal marginal relevance step penalizes similarity to already ranked results.
+
+The evaluation holds out the last item from each synthetic user's history. It reports recall at five, NDCG at five, catalog coverage and mean intra-list diversity for the hybrid and diversified rankings. The browser displays each result's content and co-listening scores and closest seed.
 
 ## Limitations
 

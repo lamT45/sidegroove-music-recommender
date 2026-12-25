@@ -1,5 +1,16 @@
 {
   "users": 120,
-  "recall_at_5": 0.8,
+  "hybrid": {
+    "recall_at_5": 0.8,
+    "ndcg_at_5": 0.7303074360962223,
+    "catalog_coverage": 1.0,
+    "mean_intra_list_diversity": 0.6619779659103565
+  },
+  "diversified": {
+    "recall_at_5": 0.8416666666666667,
+    "ndcg_at_5": 0.7499210693117642,
+    "catalog_coverage": 1.0,
+    "mean_intra_list_diversity": 0.7667359416604519
+  },
   "data": "Synthetic listening histories; last item held out per user"
 }

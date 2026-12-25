@@ -29,7 +29,7 @@ def fit(catalog, histories):
     return {"ids": ids, "content": content, "collaborative": collab}
 
 
-def recommend(model, history, weight=.65):
+def recommend(model, history, weight=.65, diversity=0, limit=None):
     indices = [model["ids"].index(id) for id in set(history) if id in model["ids"]]
     if not indices:
         return []
@@ -39,9 +39,24 @@ def recommend(model, history, weight=.65):
             continue
         content = sum(model["content"][i][j] for j in indices) / len(indices)
         collab = sum(model["collaborative"][i][j] for j in indices) / len(indices)
+        nearest = max(indices, key=lambda j: model["content"][i][j])
         scores.append({"id": id, "score": weight*content+(1-weight)*collab,
-                       "content": content, "collaborative": collab})
-    return sorted(scores, key=lambda row: (-row["score"], row["id"]))
+                       "content": content, "collaborative": collab,
+                       "nearest_seed": model["ids"][nearest]})
+    scores.sort(key=lambda row: (-row["score"], row["id"]))
+    if not diversity:
+        return scores[:limit] if limit is not None else scores
+    selected = []
+    while scores and (limit is None or len(selected) < limit):
+        def mmr(row):
+            i = model["ids"].index(row["id"])
+            redundancy = max((model["content"][i][model["ids"].index(s["id"])]
+                              for s in selected), default=0)
+            return (1-diversity)*row["score"] - diversity*redundancy
+        best = min(scores, key=lambda row: (-mmr(row), -row["score"], row["id"]))
+        selected.append(best)
+        scores.remove(best)
+    return selected
 
 
 def main():
@@ -58,8 +73,23 @@ def main():
             histories.append(chosen)
     train = [h[:-1] for h in histories]
     model = fit(catalog, train)
-    hits = sum(h[-1] in [r["id"] for r in recommend(model, h[:-1])[:5]] for h in histories)
-    report = {"users": len(histories), "recall_at_5": hits/len(histories),
+    def evaluate(diversity):
+        hits = ndcg = intra = 0
+        exposed = set()
+        for h in histories:
+            ranked = recommend(model, h[:-1], diversity=diversity, limit=5)
+            ids = [r["id"] for r in ranked]
+            exposed.update(ids)
+            if h[-1] in ids:
+                hits += 1
+                ndcg += 1 / math.log2(ids.index(h[-1])+2)
+            pairs = [model["content"][model["ids"].index(a)][model["ids"].index(b)]
+                     for i, a in enumerate(ids) for b in ids[i+1:]]
+            intra += 1 - sum(pairs)/len(pairs) if pairs else 0
+        return {"recall_at_5": hits/len(histories), "ndcg_at_5": ndcg/len(histories),
+                "catalog_coverage": len(exposed)/len(catalog),
+                "mean_intra_list_diversity": intra/len(histories)}
+    report = {"users": len(histories), "hybrid": evaluate(0), "diversified": evaluate(.25),
               "data": "Synthetic listening histories; last item held out per user"}
     (ROOT / "model.json").write_text(json.dumps(model, separators=(",", ":")))
     (ROOT / "evaluation.json").write_text(json.dumps(report, indent=2))

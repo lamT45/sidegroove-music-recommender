@@ -15,3 +15,14 @@ class RecommenderTests(unittest.TestCase):
         model = fit(catalog, [["a", "b"]])
         self.assertEqual([r["id"] for r in recommend(model, ["a"])], ["b"])
         self.assertEqual(recommend(model, ["unknown"]), [])
+
+    def test_diversity_respects_limit_and_excludes_all_seeds(self):
+        import json
+        from train import ROOT
+        model = json.loads((ROOT / "model.json").read_text())
+        seeds = model["ids"][:2]
+        ranked = recommend(model, seeds, diversity=.4, limit=5)
+        self.assertEqual(len(ranked), 5)
+        self.assertFalse(set(seeds) & {r["id"] for r in ranked})
+        self.assertTrue(all(r["nearest_seed"] in seeds for r in ranked))
+        self.assertEqual(ranked, recommend(model, seeds, diversity=.4, limit=5))
