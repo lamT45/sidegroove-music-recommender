@@ -1,16 +1,16 @@
 {
-  "users": 120,
+  "users": 96,
   "hybrid": {
-    "recall_at_5": 0.8,
-    "ndcg_at_5": 0.7303074360962223,
+    "recall_at_5": 0.8958333333333334,
+    "ndcg_at_5": 0.7825334577932465,
     "catalog_coverage": 1.0,
-    "mean_intra_list_diversity": 0.6619779659103565
+    "mean_intra_list_diversity": 0.1893688487884473
   },
   "diversified": {
-    "recall_at_5": 0.8416666666666667,
-    "ndcg_at_5": 0.7499210693117642,
+    "recall_at_5": 0.875,
+    "ndcg_at_5": 0.7770108518861916,
     "catalog_coverage": 1.0,
-    "mean_intra_list_diversity": 0.7667359416604519
+    "mean_intra_list_diversity": 0.2253294611461104
   },
   "data": "Synthetic listening histories; last item held out per user"
 }

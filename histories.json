@@ -1,518 +1,370 @@
 [
   [
-    "sun",
-    "cedar"
+    "friars",
+    "heathy"
   ],
   [
-    "cedar",
-    "sun"
+    "heathy",
+    "friars"
   ],
   [
-    "sun",
-    "cedar",
-    "porch"
+    "friars",
+    "heathy",
+    "fun"
   ],
   [
-    "cedar",
-    "sun"
+    "heathy",
+    "friars"
   ],
   [
-    "sun",
-    "porch"
+    "friars",
+    "fun"
   ],
   [
-    "porch",
-    "cedar"
+    "fun",
+    "heathy"
   ],
   [
-    "porch",
-    "sun",
-    "cedar"
+    "fun",
+    "friars",
+    "heathy"
   ],
   [
-    "porch",
-    "cedar"
+    "fun",
+    "heathy"
   ],
   [
-    "porch",
-    "sun"
+    "fun",
+    "friars"
   ],
   [
-    "sun",
-    "porch"
+    "friars",
+    "fun"
   ],
   [
-    "porch",
-    "cedar"
+    "fun",
+    "heathy"
   ],
   [
-    "sun",
-    "porch"
+    "friars",
+    "fun"
   ],
   [
-    "cedar",
-    "sun"
+    "heathy",
+    "friars"
   ],
   [
-    "cedar",
-    "sun",
-    "porch"
+    "heathy",
+    "friars",
+    "fun"
   ],
   [
-    "porch",
-    "cedar"
+    "fun",
+    "heathy"
   ],
   [
-    "sun",
-    "porch"
+    "friars",
+    "fun"
   ],
   [
-    "cedar",
-    "sun"
+    "heathy",
+    "friars"
   ],
   [
-    "porch",
-    "cedar"
+    "fun",
+    "heathy"
   ],
   [
-    "cedar",
-    "sun"
+    "heathy",
+    "friars"
   ],
   [
-    "porch",
-    "sun",
-    "cedar"
+    "fun",
+    "friars",
+    "heathy"
   ],
   [
-    "sun",
-    "porch"
+    "friars",
+    "fun"
   ],
   [
-    "porch",
-    "sun",
-    "cedar"
+    "fun",
+    "friars",
+    "heathy"
   ],
   [
-    "sun",
-    "porch"
+    "friars",
+    "fun"
   ],
   [
-    "porch",
-    "sun"
+    "fun",
+    "friars"
   ],
   [
-    "orbit",
-    "fog"
+    "enchanted",
+    "dark"
   ],
   [
-    "orbit",
-    "drift"
+    "enchanted"
   ],
   [
-    "fog",
-    "orbit"
+    "dark"
   ],
   [
-    "fog",
-    "drift"
+    "dark"
   ],
   [
-    "orbit",
-    "fog",
-    "drift"
+    "enchanted"
   ],
   [
-    "orbit",
-    "fog"
+    "dark",
+    "enchanted"
   ],
   [
-    "drift",
-    "fog"
+    "enchanted",
+    "dark"
   ],
   [
-    "orbit",
-    "fog",
-    "drift"
+    "enchanted"
   ],
   [
-    "orbit",
-    "drift"
+    "dark",
+    "enchanted"
   ],
   [
-    "orbit",
-    "fog",
-    "drift"
+    "enchanted"
   ],
   [
-    "drift",
-    "orbit"
+    "enchanted"
   ],
   [
-    "orbit",
-    "drift"
+    "dark",
+    "enchanted"
   ],
   [
-    "drift",
-    "orbit"
+    "enchanted"
   ],
   [
-    "drift",
-    "fog"
+    "enchanted"
   ],
   [
-    "drift",
-    "orbit"
+    "enchanted"
   ],
   [
-    "drift",
-    "fog"
+    "dark"
   ],
   [
-    "fog",
-    "orbit",
-    "drift"
+    "enchanted"
   ],
   [
-    "orbit",
-    "drift",
-    "fog"
+    "dark"
   ],
   [
-    "drift",
-    "orbit",
-    "fog"
+    "dark",
+    "enchanted"
   ],
   [
-    "fog",
-    "orbit",
-    "drift"
+    "dark"
   ],
   [
-    "orbit",
-    "drift",
-    "fog"
+    "enchanted",
+    "dark"
   ],
   [
-    "fog",
-    "orbit",
-    "drift"
+    "enchanted"
   ],
   [
-    "fog",
-    "drift"
+    "dark"
   ],
   [
-    "drift",
-    "orbit",
-    "fog"
+    "dark",
+    "enchanted"
   ],
   [
-    "pulse",
-    "neon",
-    "glass"
+    "fair2",
+    "fair1"
   ],
   [
-    "pulse",
-    "neon",
-    "glass"
+    "fair1",
+    "heart",
+    "fair2"
   ],
   [
-    "neon",
-    "glass"
+    "fair1",
+    "fair2"
   ],
   [
-    "glass",
-    "neon"
+    "fair2",
+    "heart",
+    "fair1"
   ],
   [
-    "glass",
-    "neon"
+    "fair1",
+    "heart",
+    "fair2"
   ],
   [
-    "neon",
-    "glass"
+    "fair1",
+    "heart",
+    "fair2"
   ],
   [
-    "neon",
-    "pulse",
-    "glass"
+    "heart",
+    "fair2"
   ],
   [
-    "pulse",
-    "glass",
-    "neon"
+    "fair2",
+    "heart"
   ],
   [
-    "glass",
-    "pulse",
-    "neon"
+    "fair2",
+    "heart"
   ],
   [
-    "neon",
-    "glass",
-    "pulse"
+    "heart",
+    "fair2"
   ],
   [
-    "pulse",
-    "neon"
+    "heart",
+    "fair1",
+    "fair2"
   ],
   [
-    "neon",
-    "glass"
+    "fair1",
+    "fair2",
+    "heart"
   ],
   [
-    "glass",
-    "neon",
-    "pulse"
+    "fair2",
+    "fair1",
+    "heart"
   ],
   [
-    "neon",
-    "glass"
+    "heart",
+    "fair2",
+    "fair1"
   ],
   [
-    "glass",
-    "pulse",
-    "neon"
+    "fair1",
+    "heart"
   ],
   [
-    "pulse",
-    "neon"
+    "heart",
+    "fair2"
   ],
   [
-    "glass",
-    "pulse"
+    "fair2",
+    "heart",
+    "fair1"
   ],
   [
-    "neon",
-    "glass"
+    "heart",
+    "fair2"
   ],
   [
-    "glass",
-    "neon"
+    "fair2",
+    "fair1",
+    "heart"
   ],
   [
-    "glass",
-    "pulse"
+    "fair1",
+    "heart"
   ],
   [
-    "neon",
-    "glass",
-    "pulse"
+    "fair2",
+    "fair1"
   ],
   [
-    "glass",
-    "pulse"
+    "heart",
+    "fair2"
   ],
   [
-    "glass",
-    "pulse"
+    "fair2",
+    "heart"
   ],
   [
-    "neon",
-    "pulse"
+    "fair2",
+    "fair1"
   ],
   [
-    "tide",
-    "copper",
-    "roof"
+    "fare"
   ],
   [
-    "tide",
-    "roof"
+    "fare"
   ],
   [
-    "roof",
-    "tide"
+    "could"
   ],
   [
-    "copper",
-    "tide"
+    "could"
   ],
   [
-    "copper",
-    "tide"
+    "fare",
+    "could"
   ],
   [
-    "tide",
-    "roof"
+    "fare",
+    "could"
   ],
   [
-    "tide",
-    "roof",
-    "copper"
+    "could"
   ],
   [
-    "copper",
-    "tide"
+    "could",
+    "fare"
   ],
   [
-    "copper",
-    "roof",
-    "tide"
+    "fare"
   ],
   [
-    "copper",
-    "roof"
+    "fare"
   ],
   [
-    "tide",
-    "copper"
+    "fare",
+    "could"
   ],
   [
-    "roof",
-    "copper"
+    "could",
+    "fare"
   ],
   [
-    "copper",
-    "roof",
-    "tide"
+    "fare"
   ],
   [
-    "roof",
-    "copper",
-    "tide"
+    "fare",
+    "could"
   ],
   [
-    "copper",
-    "roof"
+    "could"
   ],
   [
-    "copper",
-    "tide"
+    "fare"
   ],
   [
-    "copper",
-    "tide"
+    "could"
   ],
   [
-    "roof",
-    "tide"
+    "fare"
   ],
   [
-    "roof",
-    "tide"
+    "fare",
+    "could"
   ],
   [
-    "tide",
-    "roof",
-    "copper"
+    "could",
+    "fare"
   ],
   [
-    "copper",
-    "roof",
-    "tide"
+    "could"
   ],
   [
-    "roof",
-    "tide"
+    "fare"
   ],
   [
-    "tide",
-    "copper"
+    "could"
   ],
   [
-    "copper",
-    "roof"
-  ],
-  [
-    "amber",
-    "rain"
-  ],
-  [
-    "amber",
-    "rain"
-  ],
-  [
-    "amber",
-    "rain"
-  ],
-  [
-    "brass",
-    "velvet"
-  ],
-  [
-    "velvet",
-    "amber"
-  ],
-  [
-    "brass",
-    "rain"
-  ],
-  [
-    "rain",
-    "velvet"
-  ],
-  [
-    "velvet",
-    "brass"
-  ],
-  [
-    "brass",
-    "rain"
-  ],
-  [
-    "velvet",
-    "rain",
-    "amber"
-  ],
-  [
-    "rain",
-    "amber"
-  ],
-  [
-    "velvet",
-    "amber",
-    "rain"
-  ],
-  [
-    "brass",
-    "rain"
-  ],
-  [
-    "velvet",
-    "rain"
-  ],
-  [
-    "velvet",
-    "amber"
-  ],
-  [
-    "amber",
-    "velvet",
-    "brass"
-  ],
-  [
-    "brass",
-    "amber"
-  ],
-  [
-    "amber",
-    "velvet"
-  ],
-  [
-    "rain",
-    "velvet"
-  ],
-  [
-    "brass",
-    "amber"
-  ],
-  [
-    "velvet",
-    "rain"
-  ],
-  [
-    "brass",
-    "rain",
-    "amber"
-  ],
-  [
-    "rain",
-    "amber"
-  ],
-  [
-    "amber",
-    "brass",
-    "rain"
+    "fare",
+    "could"
   ]
 ]

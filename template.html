@@ -23,25 +23,34 @@ button{cursor:pointer}select:focus-visible,input:focus-visible,button:focus-visi
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{background:#34372e;color:#f0e7d2;border:1px solid #777568;padding:5px 9px;font-size:13px}
 .action{background:#e6a167;color:#191b18;border:0;padding:8px 12px;margin-top:8px;font-weight:650}
 .sub.reason{color:#e6a167;margin-top:4px}.hint{font-size:13px;margin-top:8px}
+audio{width:100%;margin-top:12px}.play{border:1px solid #777568;color:#f0e7d2;background:#292c26;padding:5px 9px;margin-top:5px}
 footer{border-top:1px solid #777568;padding:16px 0 24px;color:#c2bba7;font-size:13px}
 @media(max-width:700px){main{padding:0 16px}.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr 75px}.disc{width:75px}}
 </style></head><body><main>
 <header><span class="brand">Sidegroove</span><span class="mono">Recommendation studio / 04</span></header>
-<section class="hero"><div><div class="mono accent">Hybrid recommender</div><h1>Find a nearby sound.</h1><p>Explore a synthetic catalog through audio descriptors and listener patterns.</p></div><div class="disc" aria-hidden="true"></div></section>
+<section class="hero"><div><div class="mono accent">Hybrid recommender</div><h1>Find a nearby sound.</h1><p>Listen to traditional Irish tunes and discover related melodies through the recommendation studio.</p></div><div class="disc" aria-hidden="true"></div></section>
 <div class="layout"><section class="panel"><div class="mono accent">01 / Seed</div><h2>Listening preferences</h2>
 <label for="seed">Add a seed track</label><select id="seed"></select>
 <button id="addSeed" class="action">Add track</button><div id="chips" class="chips" aria-label="Selected tracks"></div>
+<button id="playSeed" class="play">▶ Play selected track</button>
+<div class="mono" id="nowPlaying" style="margin-top:16px">Audio player</div><audio id="player" controls preload="none"></audio>
 <label for="weight">Content weight <span id="weightValue">65%</span></label><input id="weight" type="range" min="0" max="100" value="65" style="width:100%;accent-color:#e6a167">
 <label for="diversity">Diversity <span id="diversityValue">25%</span></label><input id="diversity" type="range" min="0" max="90" value="25" style="width:100%;accent-color:#e6a167">
 <p style="font-size:14px;margin-top:14px">Move the slider to blend track similarity with simulated co-listening patterns.</p>
 </section><section class="panel"><div class="mono accent">02 / Ranked results</div><h2>Suggested tracks</h2><div id="results" aria-live="polite"></div></section></div>
-<footer>All track titles and listening histories are fictional. This demo contains metadata only and does not play audio.</footer>
+<footer>Tunes from O’Neill’s Music of Ireland (1903). Audio is newly synthesized from the historical melodies. Listening histories and descriptive tags are illustrative.</footer>
 </main><script>
-const catalog=CATALOG_PLACEHOLDER, model=MODEL_PLACEHOLDER;
+const catalog=CATALOG_PLACEHOLDER, model=MODEL_PLACEHOLDER, audio=AUDIO_PLACEHOLDER;
 const seed=document.getElementById("seed"), weight=document.getElementById("weight"), results=document.getElementById("results");
 const diversity=document.getElementById("diversity"), chips=document.getElementById("chips"), selected=new Set([catalog[0].id]);
 for(const t of catalog){const opt=document.createElement("option");opt.value=t.id;opt.textContent=t.title;seed.append(opt)}
 function node(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+function play(id){
+ const player=document.getElementById("player");
+ player.src=audio[id];document.getElementById("nowPlaying").textContent="Playing · "+catalog.find(t=>t.id===id).title;
+ player.play().catch(()=>{document.getElementById("nowPlaying").textContent="Press play in the audio controls"});
+}
+document.getElementById("playSeed").onclick=()=>play(seed.value);
 function render(){
  const indices=[...selected].map(id=>model.ids.indexOf(id)), w=Number(weight.value)/100, d=Number(diversity.value)/100;
  document.getElementById("weightValue").textContent=weight.value+"%";
@@ -71,6 +80,7 @@ function render(){
   details.append(node("div",r.t.title,"name"),node("div",r.t.genre+" · "+r.t.mood+" · "+r.t.tempo+" BPM","sub"));
   const closest=indices.reduce((a,b)=>model.content[r.i][a]>=model.content[r.i][b]?a:b);
   details.append(node("div","Closest to "+catalog[closest].title+" · content "+r.content.toFixed(2)+" · listeners "+r.collaborative.toFixed(2),"sub reason"));
+  const preview=node("button","▶ Play","play");preview.onclick=()=>play(r.t.id);details.append(preview);
   score.append(node("div",r.score.toFixed(2)));const bar=node("div","","bar"),fill=node("div","","fill");
   fill.style.width=Math.min(100,r.score*100)+"%";bar.append(fill);score.append(bar);
   row.append(node("span",String(k+1).padStart(2,"0"),"num"),details,score);results.append(row);

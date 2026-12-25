@@ -62,8 +62,8 @@ def recommend(model, history, weight=.65, diversity=0, limit=None):
 def main():
     catalog = json.loads((ROOT / "catalog.json").read_text())
     rng = random.Random(42)
-    groups = [[t["id"] for t in catalog if t["genre"] == genre]
-              for genre in sorted({t["genre"] for t in catalog})]
+    groups = [[t["id"] for t in catalog if t["mood"] == mood]
+              for mood in sorted({t["mood"] for t in catalog})]
     histories = []
     for group in groups:
         for _ in range(24):
